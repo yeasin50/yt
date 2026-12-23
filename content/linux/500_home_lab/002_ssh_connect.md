@@ -1,6 +1,6 @@
 ---
 title: "Headless server + ssh"
-date: 2026-12-24T20:00:00+06:00
+date: 2026-12-17T20:00:00+06:00
 weight: 502
 draft: true
 tags: ["advance", "linux", "home_lab"]

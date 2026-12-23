@@ -1,6 +1,6 @@
 ---
 title: "website deploy into server docker"
-date: 2026-12-24T20:00:00+06:00
+date: 2026-12-23T20:00:00+06:00
 weight: 503
 draft: false
 tags: ["advance", "linux", "home_lab"]

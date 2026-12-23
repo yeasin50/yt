@@ -1,5 +1,5 @@
 ---
-title: "Home lab"
-description: "Play with server"
+title: "Home Lab"
+description: "Experiment with servers"
 draft: false
 ---
