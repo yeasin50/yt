@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Home Lab on @yt.yeasin50</title><link>https://yeasin50.github.io/yt/linux/500_home_lab/</link><description>Recent content in Home Lab on @yt.yeasin50</description><generator>Hugo -- 0.150.0</generator><language>en</language><lastBuildDate>Wed, 23 Dec 2026 20:00:00 +0600</lastBuildDate><atom:link href="https://yeasin50.github.io/yt/linux/500_home_lab/index.xml" rel="self" type="application/rss+xml"/><item><title>website deploy into server docker</title><link>https://yeasin50.github.io/yt/linux/500_home_lab/003_install_docker_and_host_website/</link><pubDate>Wed, 23 Dec 2026 20:00:00 +0600</pubDate><guid>https://yeasin50.github.io/yt/linux/500_home_lab/003_install_docker_and_host_website/</guid><description>&lt;p&gt;Docker Server: Deploy Your Website &amp;amp; Access All Wi-Fi Devices&lt;/p&gt;
+&lt;div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"&gt;
+&lt;iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Lxe2Mv5QExI?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+&lt;h2 id="install-docker-command"&gt;install docker command&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Prep docker install&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo apt update &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; sudo apt install -y ca-certificates curl
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo install -m &lt;span class="m"&gt;0755&lt;/span&gt; -d /etc/apt/keyrings
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo chmod a+r /etc/apt/keyrings/docker.asc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo tee /etc/apt/sources.list.d/docker.sources &lt;span class="s"&gt;&amp;lt;&amp;lt;EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;Types: deb
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;URIs: https://download.docker.com/linux/debian
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;Suites: $(. /etc/os-release &amp;amp;&amp;amp; echo &amp;#34;$VERSION_CODENAME&amp;#34;)
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;Components: stable
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;Architectures: $(dpkg --print-architecture)
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;Signed-By: /etc/apt/keyrings/docker.asc
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;details&gt; &lt;summary&gt; sudo tee explained &lt;/summary&gt;
+&lt;ul&gt;
+&lt;li&gt;Creates the file &lt;code&gt;/etc/apt/sources.list.d/docker.sources&lt;/code&gt; using the modern &lt;strong&gt;deb822&lt;/strong&gt; format (&lt;code&gt;sudo tee&lt;/code&gt; is used because normal &lt;code&gt;&amp;gt;&lt;/code&gt; redirection wouldn&amp;rsquo;t have root permissions).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;Suites:&lt;/code&gt;&lt;/strong&gt; dynamically reads your Debian codename (&lt;code&gt;trixie&lt;/code&gt; for Debian 13) from &lt;code&gt;/etc/os-release&lt;/code&gt; so the command works cleanly without hardcoding it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;Components: stable&lt;/code&gt;&lt;/strong&gt; pulls only tested, stable releases.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;Architectures:&lt;/code&gt;&lt;/strong&gt; automatically detects your CPU architecture (e.g., &lt;code&gt;amd64&lt;/code&gt; or &lt;code&gt;arm64&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;Signed-By:&lt;/code&gt;&lt;/strong&gt; tells &lt;code&gt;apt&lt;/code&gt; to trust this repository &lt;em&gt;only&lt;/em&gt; if packages match the Docker key you just downloaded.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/details&gt;
+&lt;br&gt;
+&lt;p&gt;&lt;strong&gt;Install the docker&lt;/strong&gt;&lt;/p&gt;</description></item></channel></rss>
