@@ -1,5 +1,5 @@
 ---
 title: "Home Lab"
-description: "Experiment with servers"
+description: "Docker, Nginx, Hibernates.... Experiment with servers"
 draft: false
 ---
