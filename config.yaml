@@ -19,13 +19,13 @@ languages:
           url: "/"
           weight: 1
         - name: "Learn"
-          url: "/course"
+          url: "/course/"
           weight: 2
         - name: "Search"
-          url: "/search"
+          url: "/search/"
           weight: 3
         - name: "About"
-          url: "/about"
+          url: "/about/"
           weight: 99
 
   # bn:
@@ -85,7 +85,6 @@ params:
   ShowShareButtons: true
   # Enable search
   enableSearch: true
-  ShowCodeCopyButtons: true # FIXME: 
 
   # Homepage layout & main sections
   mainSections: ["posts"]
@@ -97,7 +96,6 @@ params:
   displayFullLangName: true
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
-  ShowCodeCopyButtons: true
   ShowRssButtonInSectionTermList: false
   ShowPageNums: true
   ShowToc: true

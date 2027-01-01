@@ -1,22 +1,22 @@
 en:
   - title: "Flutter"
     description: "Learn Flutter to build cross-platform mobile and web applications using Dart. Covers widgets, state management, and UI design patterns."
-    url: "flutter"
+    url: "flutter/"
     tags: ["Flutter", "mobile"]
 
   - title: "Writer's Toolkit"
     description: " Tools, workflows, and systems for writers and academics."
-    url: "tools"
+    url: "tools/"
     tags: ["productivity", "writing"]
 
   - title: "C Programming"
     description: "CSE 101: Learn the fundamentals of C programming, including syntax, variables, loops, and functions. Perfect for beginners starting their coding journey."
-    url: "c"
+    url: "c/"
     tags: ["C", "beginner"]
 
   - title: "OOP"
     description: "Stop writing messy code. Organize it like real-world objects."
-    url: "oop"
+    url: "oop/"
     tags: ["OOP", "beginner"]
 
   # - title: "DSA"
@@ -26,22 +26,22 @@ en:
 
   - title: "Linux & Terminal"
     description: "Learn basic Linux and Terminal commands, manage files, and write simple scripts."
-    url: "linux"
+    url: "linux/"
     tags: ["Linux", "beginner"]
 
   - title: "Git & GitHub"
     description: "Learn the basics of Git and GitHub for version control."
-    url: "git"
+    url: "git/"
     tags: ["Git", "beginner"]
 
   - title: "Vim Motion"
     description: "Master the keyboard and edit code faster without ever touching your mouse."
-    url: "vim"
+    url: "vim/"
     tags: ["vim", "productivity"]
 
 
 
   - title: "Scratch Programming"
     description: "A beginner-friendly playlist teaching kids how to create games and animations in Scratch, covering coding basics, loops, events, and interactive projects."
-    url: "scratch"
+    url: "scratch/"
     tags: ["Scratch", "kids"]
